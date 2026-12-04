@@ -168,6 +168,26 @@ self-running. Paths refer to [templates/agent-team](../templates/agent-team/READ
 - One shared API token for all roles with per-item polling: 20 waiters × many calls
   exhaust 5,000 requests/hour. Poll the label query and one comments-since query, honour
   ETags and rate-limit resets.
+- Rotating the coordinator without retiring the old one. Both coordinators ran the
+  roster and each respawned roles the other had just replaced, so every role had two
+  chats. The new coordinator deletes the old one before any other step, and every
+  first prompt carries a stale guard: "if a newer chat for your role exists, stop".
+- Recreating a chat because it stopped answering. A chat that ended with `user_exit`
+  loses its host lock, and every chat tool then answers "Unknown chat owner". Resume it
+  in place (`copilot --resume <stateDir> --add-dir <worktrees>`, folders trusted so repo
+  hooks load), which keeps its history and adds no chat. Store each role's session
+  folder in the roster so recovery never guesses.
+- Owner labels that name a parked role. Work assigned to a role nobody runs is
+  invisible: a core security bump sat on a parked label while seven PRs stayed red.
+  Every scheduled check verifies that each open, unparked item has exactly one owner
+  from the active roster, and the approval gate's approver list matches that roster.
+- Using `blocked` for "waits on a production read". Waiters skip blocked items, so
+  about 60 workable items vanished from every queue and the whole team sat idle with
+  full backlogs. `blocked` means nobody can do any work on it now.
+- More chats than briefed work. Eleven roles over empty ready queues produced 360
+  comments for 15 merged PRs, six of them team tooling, while production was down.
+  Size the roster to the queue, and freeze tooling work while the product is not live.
+  Track the share of merged PRs a customer would notice; below a half, cut process.
 - Process tickets to fill idle time. When nothing passes the outcome filter, wait.
 - Public repo hygiene: customer names, phones, emails and platform IDs go to a private
   evidence repo; the public issue gets an opaque key.
