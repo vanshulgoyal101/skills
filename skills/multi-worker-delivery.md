@@ -359,6 +359,13 @@ repair or integrate the same file while the user sees a growing local backlog.
 97. A "standing" or "waiting-owner" hold must still carry an owner. An audit that skips
    held items left an owner question with no `owner:` label, so no waiter ever showed it;
    label every waiting-owner item with the role that asks the owner.
+98. Reserve owner escalation for authority the team genuinely lacks. Reversible choices
+   inside existing budgets and gates—priority, scope, labels, low-risk merges, copy/UI
+   defaults, free tooling, tests, refactors and queue size—belong to the coordinator,
+   with the decision recorded and an executor woken. Keep one edited owner batch for
+   spend, credentials/account consoles, legal or customer facts, pricing/refunds,
+   destructive production data and live provider writes; never repeat an unchanged ask.
+   A broad `waiting-owner` label otherwise turns routine judgment into owner latency.
 
 ## Discriminating checks
 
