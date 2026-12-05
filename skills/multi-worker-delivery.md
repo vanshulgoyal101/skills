@@ -343,6 +343,23 @@ repair or integrate the same file while the user sees a growing local backlog.
    the only recovery automation either; that left an idle team with no recovery at all
    when the host restarted the same day (#364, Nov 4).
 
+95. Snapshot every worktree on a timer, not only before a rotation. A zero-cost job
+   builds a commit of HEAD + staged + unstaged + untracked work through a private
+   `GIT_INDEX_FILE` (the worker's index, files and HEAD are never touched) and pushes
+   it to `wip/auto/<worktree>`; a chat that dies between rotations then loses at most
+   one interval. On a public repo, push a code-only tree (no media, data or
+   token-shaped files) and keep the full tree as a local ref. The first run found two
+   worktrees holding 4 unpushed commits each (AdBrain, Dec 5).
+96. Meter a capped hosting plan from your own usage API and brake automatically. The
+   team's own smokes, guards, crons and deploy train used ~20K function invocations a
+   day against ~60 before the team existed, and burned a 4 h monthly CPU cap; customers
+   were not the cause. Estimate CPU from invocations (calibrated from the cycle that hit
+   the cap), warn when over pace, disable the team's production-traffic workflows at 60%
+   of the cap, and cap deploy cadence and production smokes per release (#2899).
+97. A "standing" or "waiting-owner" hold must still carry an owner. An audit that skips
+   held items left an owner question with no `owner:` label, so no waiter ever showed it;
+   label every waiting-owner item with the role that asks the owner.
+
 ## Discriminating checks
 
 - Can each worker state its owned files and next executable action without asking
