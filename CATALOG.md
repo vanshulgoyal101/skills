@@ -121,6 +121,7 @@ Reusable skills, incident evidence, and release checklists. Register new entries
 - [adbrain-guard-superseded-false-alarms](incidents/adbrain-guard-superseded-false-alarms.md)
 - [adbrain-core-gate-merge-near-miss](incidents/adbrain-core-gate-merge-near-miss.md)
 - [adbrain-nested-session-handover](incidents/adbrain-nested-session-handover.md)
+- [adbrain-roster-gate-toctou](incidents/adbrain-roster-gate-toctou.md)
 
 ## Products
 

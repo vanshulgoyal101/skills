@@ -366,6 +366,27 @@ repair or integrate the same file while the user sees a growing local backlog.
    spend, credentials/account consoles, legal or customer facts, pricing/refunds,
    destructive production data and live provider writes; never repeat an unchanged ask.
    A broad `waiting-owner` label otherwise turns routine judgment into owner latency.
+99. A rename/mkdir "lock directory" is not mutual exclusion once more than one creator
+   can run around a sleep/wake or crash-recovery edge: `mkdir`/`rename` onto an
+   *empty* existing directory can succeed, so a design that assumes it always fails
+   when the target exists lets two creators both believe they hold the lock. A Mac
+   sleeping through a scheduled run, then waking into both the catch-up run and the
+   next scheduled run, produced two live replacement chats for the same role for up
+   to 30 minutes (#3392). Fix: one generation-file arbitration mutex per protected
+   resource — a new generation is created only by atomic hardlink, and only once the
+   previous generation is positively proven finished (a done-marker, or the holder's
+   pid confirmed dead by comparing its recorded start time, since pids get reused and
+   liveness alone is not identity). Route every mutation of that resource
+   (acquire/renew/release/register and any create/delete) through that single mutex
+   function so verify-then-act is atomic, instead of letting each command invent its
+   own check-then-write. Pair each acquisition with a one-time token that every
+   later call for that lease must pass, so a caller whose lease already expired can't
+   still act on stale authority. Independent adversarial review of the rewrite (a
+   second agent with no stake in the result, attacking it fresh) found defects
+   self-review missed across 3 rounds before finding none; budget more than one round
+   for concurrency-critical fixes, and test with real concurrent OS processes behind
+   a synchronized start barrier, run dozens of times — a single clean sequential pass
+   does not catch an intermittent TOCTOU window.
 
 ## Discriminating checks
 
