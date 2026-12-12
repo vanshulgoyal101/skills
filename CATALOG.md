@@ -70,6 +70,7 @@ Reusable skills, incident evidence, and release checklists. Register new entries
 | [search-console-release-gates](skills/search-console-release-gates.md) | A public release changes crawlability or canonical URL ownership | Portfolio family |
 | [post-deploy-production-guard](skills/post-deploy-production-guard.md) | Merges auto-deploy to production and CI must smoke, roll back, run a daily smoke or alert on drift | AdBrain, Vercel |
 | [ci-merge-throughput](skills/ci-merge-throughput.md) | A required check blocks every PR, merges are frequent, or a suite must become a required check | AdBrain |
+| [animated-landing-site](skills/animated-landing-site.md) | Building or polishing an animated single-page marketing site: hero film, pinned scroll story, video row, pricing, phone layout | AdBrain Canada site |
 
 ## Checklists
 
@@ -86,6 +87,7 @@ Reusable skills, incident evidence, and release checklists. Register new entries
 - [incident](templates/incident.md)
 - [development-plan](templates/development-plan.md)
 - [agent-team kit](templates/agent-team/README.md): rules, dispatch, board, restart prompts, waiter, merge gate, deploy train, labels, automations, metrics
+- [animated-landing-site kit](templates/animated-landing-site/README.md): 14 reference files, working site source, hero film renderer, 11-size browser check
 
 ## Incidents
 
@@ -122,6 +124,7 @@ Reusable skills, incident evidence, and release checklists. Register new entries
 - [adbrain-core-gate-merge-near-miss](incidents/adbrain-core-gate-merge-near-miss.md)
 - [adbrain-nested-session-handover](incidents/adbrain-nested-session-handover.md)
 - [adbrain-roster-gate-toctou](incidents/adbrain-roster-gate-toctou.md)
+- [landing-pricing-first-glance-misread](incidents/landing-pricing-first-glance-misread.md)
 
 ## Products
 
