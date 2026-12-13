@@ -133,3 +133,5 @@ Reusable skills, incident evidence, and release checklists. Register new entries
 ## Sources
 
 - [SOURCES.md](SOURCES.md): repository intake map and planned learning areas.
+| [playwright-explore-website](skills/playwright-explore-website.md) | Exploratory website testing and test-case generation | github/awesome-copilot@d85f762d |
+| [security-review](skills/security-review.md) | Cross-file vulnerability, secrets and dependency review | github/awesome-copilot@d85f762d |
