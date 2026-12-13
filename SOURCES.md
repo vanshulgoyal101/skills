@@ -23,3 +23,4 @@ For each repository:
 4. Generalize the smallest portable pattern into a skill.
 5. Add a checklist only when the pattern recurs across work.
 6. Link the new entry in `CATALOG.md` and update this table.
+| github/awesome-copilot | Exploratory browser testing and cross-file security review | Pinned d85f762d; MIT |
