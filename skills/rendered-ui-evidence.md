@@ -96,6 +96,15 @@ A disclosure is CSS-visible but opens below the viewport. An image loads but cro
 - Light-only UI on a phone in dark mode: with no dark styles, Chrome auto-dark or an
   iOS extension repaints it unevenly (dark page, invisible inputs, muddy cards). Declare
   `color-scheme: only light` (meta + CSS) unless you ship a real dark theme.
+- Auditing that lock: launch Chromium with `--blink-settings=forceDarkModeEnabled=true`
+  (Playwright's `colorScheme: 'dark'` only sets the media query and never repaints a
+  light-only page). Also add `<meta name="darkreader-lock">` for extension users. iOS
+  third-party browsers (Edge, Brave, Opera) inject their own dark filters that no
+  desktop flag reproduces; say so and get one real-device check. Don't add
+  `forced-color-adjust: none`: it breaks Windows High Contrast, a different feature.
+- `display:inline-flex` with `gap` on a link splits its text nodes, so a comma after a
+  `<b>` gets a gap before it ("Eyyditors , AdBrain"). Wrap the text run in one `<span>`
+  and capture the rendered credit, not the markup.
 - Testing a phone fix only in jsdom: it has no layout. Assert the `max-sm` rules in unit
   tests and measure `getBoundingClientRect` in a headless 390 px walk of production (#305).
 - Filing a grey tile as a broken image: wait for `img.complete && naturalWidth > 0`;

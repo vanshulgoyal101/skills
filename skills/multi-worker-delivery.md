@@ -272,6 +272,14 @@ repair or integrate the same file while the user sees a growing local backlog.
    well as running it (#2021).
 80. Before filing a bug against a team tool, check which branch it runs from; the waiter
    ran `main`, which trailed `next` by hours while the train was blocked (#2162).
+81. A creator lock can expire in the middle of one replacement when the create waits
+   for a first turn or the coordinator is busy. On "lock expired": acquire again and
+   re-plan; never create again. The plan then lists the new, still-unregistered chat as
+   an extra to delete; ignore that until registration has been retried. A first turn
+   that ends in an error gets one queued nudge to the same chat, not a second create.
+82. Brand and attribution copy is an owner decision with a scope: "credit the studio
+   once" means one link on one page. Count the rendered links in a check before
+   shipping copy that names another brand.
 81. Coordinate through shared state, not announcements (stigmergy). Agents start
    from the same training, so the code on the integration branch, CI, production,
    labels and PR state can be the status. If every agent announces every change to

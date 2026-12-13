@@ -22,6 +22,11 @@ The artifact served to users reflects the source and the registry contract that 
 	production import like `@vendor/package@latest` or `@vendor/package@2` when a
 	CDN rewrites it to transitive submodules at runtime.
 - Verify committed HTML references the files that actually exist.
+- When a site lives in a standalone repo and is mirrored into another, fixes made in
+	the mirror silently fall behind the source. Before running the sync script, diff the
+	source repo's build inputs against the mirror's; a stale source regresses production
+	on the next sync. Back-port first, push the source, then prove the sync round-trips
+	to a byte-identical artifact (`cmp` on the generated page).
 - Test numeric and punctuation-heavy slugs, not only alphabetic examples.
 
 ## Discriminating checks
