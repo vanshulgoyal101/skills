@@ -102,6 +102,9 @@ A disclosure is CSS-visible but opens below the viewport. An image loads but cro
   third-party browsers (Edge, Brave, Opera) inject their own dark filters that no
   desktop flag reproduces; say so and get one real-device check. Don't add
   `forced-color-adjust: none`: it breaks Windows High Contrast, a different feature.
+- Pair that flag with `colorScheme: 'dark'`: real auto-dark runs only with a dark OS, and then
+  Chromium honours `only light`. Flag plus a light preference darkens every page whatever it
+  declares; that false failure is a test-setup artefact, not a broken lock.
 - `display:inline-flex` with `gap` on a link splits its text nodes, so a comma after a
   `<b>` gets a gap before it ("Eyyditors , AdBrain"). Wrap the text run in one `<span>`
   and capture the rendered credit, not the markup.
