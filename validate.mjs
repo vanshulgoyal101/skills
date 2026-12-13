@@ -30,7 +30,9 @@ const errors = [];
 for (const path of markdown) {
   const rel = relative(ROOT, path);
   const text = readFileSync(path, 'utf8');
-  if (!text.startsWith('# ')) errors.push(`${rel}: missing top-level heading`);
+  // Imported SKILL.md files keep their upstream YAML frontmatter before the heading.
+  const body = text.replace(/^---\n[\s\S]*?\n---\n+/, '');
+  if (!body.startsWith('# ')) errors.push(`${rel}: missing top-level heading`);
   for (const pattern of SECRET_PATTERNS) {
     if (pattern.test(text)) errors.push(`${rel}: secret-shaped value matches ${pattern}`);
   }
