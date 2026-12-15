@@ -56,6 +56,9 @@ const getClient = () => pending ??= import('heavy-sdk')
 - Caching a rejected promise forever.
 - Dropping the import error and pretending the service initialized.
 - Keeping old chunk assumptions after a bundler changes its runtime helpers.
+- Lazy-loading an SDK on the *first user action* so that tap pays the download; when
+  the action is the main call to action, prewarm in `requestIdleCallback` after first
+  paint (see [arcade Mafia](../incidents/arcade-mafia-and-analytics.md)).
 
 ## Evidence
 

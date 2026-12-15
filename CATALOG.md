@@ -71,6 +71,9 @@ Reusable skills, incident evidence, and release checklists. Register new entries
 | [post-deploy-production-guard](skills/post-deploy-production-guard.md) | Merges auto-deploy to production and CI must smoke, roll back, run a daily smoke or alert on drift | AdBrain, Vercel |
 | [ci-merge-throughput](skills/ci-merge-throughput.md) | A required check blocks every PR, merges are frequent, or a suite must become a required check | AdBrain |
 | [animated-landing-site](skills/animated-landing-site.md) | Building or polishing an animated single-page marketing site: hero film, pinned scroll story, video row, pricing, phone layout | AdBrain Canada site |
+| [server-authoritative-guest-rooms](skills/server-authoritative-guest-rooms.md) | No-signup multiplayer rooms need hidden state, per-seat views and realtime sync | Tiny Arcade |
+| [private-product-telemetry](skills/private-product-telemetry.md) | First-party anonymous usage analytics must be append-only, budgeted, owner-read and expiring | Tiny Arcade |
+| [subdomain-proxy-seo](skills/subdomain-proxy-seo.md) | A path-hosted sub-app should rank and be shared on its own subdomain | Tiny Arcade |
 
 ## Checklists
 
@@ -125,6 +128,7 @@ Reusable skills, incident evidence, and release checklists. Register new entries
 - [adbrain-nested-session-handover](incidents/adbrain-nested-session-handover.md)
 - [adbrain-roster-gate-toctou](incidents/adbrain-roster-gate-toctou.md)
 - [landing-pricing-first-glance-misread](incidents/landing-pricing-first-glance-misread.md)
+- [arcade-mafia-and-analytics](incidents/arcade-mafia-and-analytics.md)
 
 ## Products
 
